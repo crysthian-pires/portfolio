@@ -2,52 +2,86 @@ import { ExperienceItem } from "@/types";
 
 export const experience: ExperienceItem[] = [
   {
-    company: "Nexus",
-    category: "Projetos & Freelances",
-    role: "Projeto pessoal em construção — código aberto pra recrutadores explorarem",
+    company: { pt: "Nexus", en: "Nexus" },
+    categoryKey: "freelance",
+    categoryLabel: {
+      pt: "Projetos & Freelances",
+      en: "Projects & Freelance Work",
+    },
+    role: {
+      pt: "Projeto pessoal em construção — código aberto pra recrutadores explorarem",
+      en: "Personal project in progress — open source for recruiters to explore",
+    },
     startYear: 2026,
     endYear: null,
     skills: ["java", "nextjs", "mysql"],
   },
   {
-    company: "Elevation.com.br",
-    category: "Projetos & Freelances",
-    role: "Desenvolvimento de site institucional",
+    company: { pt: "Elevation.com.br", en: "Elevation.com.br" },
+    categoryKey: "freelance",
+    categoryLabel: {
+      pt: "Projetos & Freelances",
+      en: "Projects & Freelance Work",
+    },
+    role: {
+      pt: "Desenvolvimento de site institucional",
+      en: "Development of institutional website",
+    },
     startYear: 2024,
-    endYear: null,
+    endYear: 2024,
     skills: ["html5", "javascript"],
   },
   {
-    company: "Automação Windows",
-    category: "Projetos & Freelances",
-    role: "Automação de tarefas desktop e web",
+    company: { pt: "Automação Windows", en: "Windows Automation" },
+    categoryKey: "freelance",
+    categoryLabel: {
+      pt: "Projetos & Freelances",
+      en: "Projects & Freelance Work",
+    },
+    role: {
+      pt: "Automação de tarefas desktop e web",
+      en: "Desktop and web task automation",
+    },
     startYear: 2025,
     endYear: 2026,
     skills: ["python", "selenium"],
   },
   {
-    company: "QWA Soluções em TI",
-    category: "QWA - Quality With Assurance",
-    role: "Analista de Desenvolvimento JR",
+    company: { pt: "QWA Soluções em TI", en: "QWA Soluções em TI" },
+    categoryKey: "qwa",
+    categoryLabel: {
+      pt: "QWA - Quality With Assurance",
+      en: "QWA - Quality With Assurance",
+    },
+    role: { pt: "Analista de Desenvolvimento", en: "Software Developer" },
     startYear: 2022,
     startMonth: 5,
     endYear: 2024,
     endMonth: 1,
     clients: [
       {
-        name: "Chronos (projeto próprio QWA)",
+        name: {
+          pt: "Chronos (projeto próprio QWA)",
+          en: "Chronos (QWA in-house project)",
+        },
         skills: ["java", "angular", "mysql"],
       },
       {
-        name: "Safra",
+        name: { pt: "Safra", en: "Safra" },
         skills: ["python", "mongodb", "amazons3", "apachekafka"],
       },
-      { name: "Sinqia", skills: ["jsf", "microsoftsqlserver", "java"] },
       {
-        name: "Porto Seguro",
+        name: { pt: "Sinqia", en: "Sinqia" },
+        skills: ["jsf", "microsoftsqlserver", "java"],
+      },
+      {
+        name: { pt: "Porto Seguro", en: "Porto Seguro" },
         skills: ["cypress", "javascript", "java", "python", "mysql"],
       },
-      { name: "Mentorado", skills: ["java", "mysql"] },
+      {
+        name: { pt: "Mentorado", en: "Mentee" },
+        skills: ["java", "mysql"],
+      },
     ],
   },
 ];
