@@ -10,12 +10,14 @@ export default function ExperienceTimeline() {
         Experiência Profissional em Projetos Práticos
       </h2>
 
-      <div className="relative border-l-2 border-neutral-300 pl-8">
+      <div className="relative border-l-2 border-border pl-8">
         {categories.map((category) => (
           <div key={category} className="mb-12">
             <div className="mb-6 -ml-10 flex items-center gap-3">
-              <div className="h-4 w-4 rotate-45 bg-neutral-800" />
-              <h3 className="font-semibold text-neutral-800">{category}</h3>
+              <div className="h-4 w-4 rotate-45 bg-marker" />
+              <h3 className="font-semibold text-foreground-strong">
+                {category}
+              </h3>
             </div>
 
             <div className="space-y-8">
@@ -26,13 +28,15 @@ export default function ExperienceTimeline() {
                     key={item.company}
                     className="relative -ml-[42px] flex gap-4"
                   >
-                    <div className="mt-1.5 h-3 w-3 shrink-0 rounded-full bg-neutral-800" />
+                    <div className="mt-1.5 h-3 w-3 shrink-0 rounded-full bg-marker" />
                     <div className="flex-1">
                       <p className="font-medium">{item.company}</p>
                       {item.role && (
-                        <p className="text-sm text-neutral-600">{item.role}</p>
+                        <p className="text-sm text-foreground-muted">
+                          {item.role}
+                        </p>
                       )}
-                      <p className="text-xs text-neutral-500">
+                      <p className="text-xs text-foreground-muted">
                         {item.startYear}
                         {item.startMonth ? `/${item.startMonth}` : ""} —{" "}
                         {item.endYear ? item.endYear : "Atual"}
@@ -45,10 +49,10 @@ export default function ExperienceTimeline() {
                       )}
 
                       {item.clients && (
-                        <div className="mt-4 space-y-3 border-l border-neutral-200 pl-4">
+                        <div className="mt-4 space-y-3 border-l border-border pl-4">
                           {item.clients.map((client) => (
                             <div key={client.name}>
-                              <p className="text-sm font-medium text-neutral-700">
+                              <p className="text-sm font-medium text-foreground-strong">
                                 {client.name}
                               </p>
                               <div className="mt-1">

@@ -5,9 +5,9 @@ export default function Contact() {
     <section id="contato" className="mx-auto max-w-2xl px-6 py-24 text-center">
       <h2 className="mb-6 text-2xl font-bold">Contato</h2>
 
-      <p className="mb-8 text-neutral-600">{contact.message}</p>
+      <p className="mb-8 text-foreground-muted">{contact.message}</p>
 
-      <p className="mb-8 text-sm text-neutral-500">
+      <p className="mb-8 text-sm text-foreground-muted">
         email:{" "}
         <a href={`mailto:${contact.email}`} className="underline">
           {contact.email}

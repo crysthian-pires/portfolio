@@ -5,7 +5,7 @@ import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-neutral-100">
+    <main className="min-h-screen bg-background">
       <Header />
       <div className="pt-40">
         <ExperienceTimeline />

@@ -8,7 +8,7 @@ export default function SkillBadges({ skills }: { skills: string[] }) {
         return (
           <span
             key={skill}
-            className="flex items-center gap-1 rounded-full bg-neutral-200 px-3 py-1 text-xs text-neutral-800"
+            className="flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-xs text-foreground-strong"
           >
             {Icon ? <Icon size={14} /> : null}
             {skillLabels[skill] ?? (Icon ? "" : skill)}
