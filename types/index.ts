@@ -1,12 +1,18 @@
+export type Localized<T> = {
+  pt: T;
+  en: T;
+};
+
 export interface Client {
-  name: string;
+  name: Localized<string>;
   skills: string[];
 }
 
 export interface ExperienceItem {
-  company: string;
-  category: string;
-  role: string;
+  company: Localized<string>;
+  categoryKey: string;
+  categoryLabel: Localized<string>;
+  role: Localized<string>;
   startYear: number;
   startMonth?: number;
   endYear: number | null;
@@ -17,7 +23,7 @@ export interface ExperienceItem {
 
 export interface CourseItem {
   institution: string;
-  course: string;
+  course: Localized<string>;
   hours: number;
   completionMonth: number;
   completionYear: number;
@@ -25,7 +31,7 @@ export interface CourseItem {
 
 export interface EducationItem {
   institution: string;
-  course: string;
+  course: Localized<string>;
   startYear: number;
   endYear: number | null;
 }
