@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Header() {
   const [isDark, setIsDark] = useState(false);
@@ -8,6 +9,8 @@ export default function Header() {
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
   }, []);
+
+  const { language, t, toggleLanguage } = useLanguage();
 
   function toggleTheme() {
     const next = !isDark;
@@ -39,21 +42,21 @@ export default function Header() {
             onClick={(e) => handleNavClick(e, "experiencia")}
             className="hover:text-neutral-300"
           >
-            Experiência
+            {t.nav.experience}
           </a>
           <a
             href="#formacao"
             onClick={(e) => handleNavClick(e, "formacao")}
             className="hover:text-neutral-300"
           >
-            Formação
+            {t.nav.education}
           </a>
           <a
             href="#contato"
             onClick={(e) => handleNavClick(e, "contato")}
             className="hover:text-neutral-300"
           >
-            Contato
+            {t.nav.contact}
           </a>
         </nav>
 
@@ -61,7 +64,9 @@ export default function Header() {
           <button onClick={toggleTheme} className="hover:text-neutral-300">
             {isDark ? "☀️" : "🌙"}
           </button>
-          <button className="hover:text-neutral-300">PT/EN</button>
+          <button onClick={toggleLanguage} className="hover:text-neutral-300">
+            {language.toUpperCase()}
+          </button>
         </div>
       </div>
     </header>
