@@ -61,8 +61,8 @@ export const experience: ExperienceItem[] = [
     clients: [
       {
         name: {
-          pt: "Chronos (projeto próprio QWA)",
-          en: "Chronos (QWA in-house project)",
+          pt: "Chronos",
+          en: "Chronos",
         },
         skills: ["java", "angular", "mysql"],
       },

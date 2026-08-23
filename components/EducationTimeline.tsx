@@ -1,5 +1,6 @@
 "use client";
 
+import Section from "./Section";
 import { education, courses } from "@/data/education";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -7,51 +8,57 @@ export default function EducationTimeline() {
   const { t, language } = useLanguage();
 
   return (
-    <section id="formacao" className="mx-auto max-w-3xl px-6 py-24">
-      <h2 className="mb-12 text-center text-2xl font-bold">
-        {t.nav.education}
-      </h2>
-
-      <div className="relative border-l-2 border-border pl-8">
-        <div className="mb-6 -ml-10 flex items-center gap-3">
-          <div className="h-4 w-4 rotate-45 bg-marker" />
-          <div>
-            <h3 className="font-semibold text-foreground-strong">
-              {education.institution} — {t.education.graduated}
-            </h3>
-            <p className="text-sm text-foreground-muted">
-              {education.startYear} — {education.endYear}
-            </p>
-          </div>
-        </div>
-
-        <div className="mb-12 -ml-[42px] flex gap-4">
-          <div className="mt-1.5 h-3 w-3 shrink-0 rounded-full bg-marker" />
-          <p className="text-foreground-muted">{education.course[language]}</p>
-        </div>
-
-        <div className="mb-6 -ml-10 flex items-center gap-3">
-          <div className="h-4 w-4 rotate-45 bg-marker" />
-          <h3 className="font-semibold text-foreground-strong">
-            {t.education.complementaryCourses}
+    <Section id="formacao" command="ls ~/education" title={t.nav.education}>
+      <div className="space-y-10">
+        <div>
+          <h3 className="mb-3 font-mono text-sm font-medium text-accent">
+            <span aria-hidden="true">##</span> {t.education.graduated}
           </h3>
-        </div>
-
-        <div className="space-y-4">
-          {courses.map((c) => (
-            <div key={c.course.pt} className="-ml-[42px] flex gap-4">
-              <div className="mt-1.5 h-3 w-3 shrink-0 rounded-full bg-marker" />
+          <ul className="space-y-2">
+            <li className="flex flex-col gap-1 rounded-md border border-border bg-card px-5 py-4 transition-colors hover:border-accent/60 hover:bg-card sm:flex-row sm:items-baseline sm:justify-between">
               <div>
-                <p className="text-foreground-strong">{c.course[language]}</p>
-                <p className="text-sm text-foreground-muted">
-                  {c.institution} · {c.hours}h ·{" "}
-                  {t.education.months[c.completionMonth - 1]}/{c.completionYear}
+                <h4 className="font-mono text-sm font-medium text-foreground-strong">
+                  {education.course[language]}
+                </h4>
+                <p className="mt-0.5 font-mono text-xs text-foreground-muted">
+                  {education.institution}
                 </p>
               </div>
-            </div>
-          ))}
+              <span className="shrink-0 font-mono text-xs text-accent">
+                {education.startYear} —{" "}
+                {education.endYear ?? (language === "pt" ? "atual" : "present")}
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="mb-3 font-mono text-sm font-medium text-accent">
+            <span aria-hidden="true">##</span>{" "}
+            {t.education.complementaryCourses}
+          </h3>
+          <ul className="space-y-2">
+            {courses.map((c) => (
+              <li
+                key={c.course.pt}
+                className="flex flex-col gap-1 rounded-md border border-border bg-card px-5 py-4 transition-colors hover:border-accent/60 hover:bg-card sm:flex-row sm:items-baseline sm:justify-between"
+              >
+                <div>
+                  <h4 className="font-mono text-sm font-medium text-foreground-strong">
+                    {c.course[language]}
+                  </h4>
+                  <p className="mt-0.5 font-mono text-xs text-foreground-muted">
+                    {c.institution} · {c.hours}h
+                  </p>
+                </div>
+                <span className="shrink-0 font-mono text-xs text-accent">
+                  {t.education.months[c.completionMonth - 1]}/{c.completionYear}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

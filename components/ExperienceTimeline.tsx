@@ -1,84 +1,118 @@
 "use client";
 
+import Section from "./Section";
+import Reveal from "./Reveal";
 import { experience } from "@/data/experience";
-import SkillBadges from "./SkillBadges";
 import { useLanguage } from "@/context/LanguageContext";
+import type { ExperienceItem, Client } from "@/types";
+
+function formatPeriod(item: ExperienceItem, language: "pt" | "en") {
+  const pad = (n?: number) => (n ? `${String(n).padStart(2, "0")}/` : "");
+  const start = `${pad(item.startMonth)}${item.startYear}`;
+  const end =
+    item.endYear === null
+      ? language === "pt"
+        ? "atual"
+        : "present"
+      : `${pad(item.endMonth)}${item.endYear}`;
+  return `${start} — ${end}`;
+}
+
+function SkillTags({ skills }: { skills: string[] }) {
+  if (skills.length === 0) return null;
+  return (
+    <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm leading-6 text-muted-foreground">
+      {skills.map((skill) => (
+        <li key={skill} className="flex gap-2">
+          <span className="text-accent" aria-hidden="true">
+            ▸
+          </span>
+          <span>{skill}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+type Row =
+  | { kind: "parent"; key: string; item: ExperienceItem }
+  | { kind: "client"; key: string; client: Client };
 
 export default function ExperienceTimeline() {
-  const { language, t } = useLanguage();
+  const { t, language } = useLanguage();
   const categories = Array.from(new Set(experience.map((e) => e.categoryKey)));
 
   return (
-    <section id="experiencia" className="mx-auto max-w-3xl px-6 py-24">
-      <h2 className="mb-12 text-center text-2xl font-bold">
-        {t.experience.title}
-      </h2>
+    <Section
+      id="experiencia"
+      command="cat experience.txt"
+      title={t.experience.title}
+    >
+      <Reveal delay={80}>
+        <div className="space-y-12">
+          {categories.map((categoryKey) => {
+            const categoryLabel = experience.find(
+              (e) => e.categoryKey === categoryKey,
+            )?.categoryLabel[language];
+            const items = experience.filter(
+              (e) => e.categoryKey === categoryKey,
+            );
 
-      <div className="relative border-l-2 border-border pl-8">
-        {categories.map((categoryKey) => {
-          const categoryLabel = experience.find(
-            (e) => e.categoryKey === categoryKey,
-          )?.categoryLabel[language];
+            // achata item pai + clients numa lista única de "linhas" na mesma coluna
+            const rows: Row[] = items.flatMap((item) => [
+              { kind: "parent", key: item.company.pt, item },
+              ...(item.clients ?? []).map((client) => ({
+                kind: "client" as const,
+                key: `${item.company.pt}-${client.name.pt}`,
+                client,
+              })),
+            ]);
 
-          return (
-            <div key={categoryKey} className="mb-12">
-              <div className="mb-6 -ml-10 flex items-center gap-3">
-                <div className="h-4 w-4 rotate-45 bg-marker" />
-                <h3 className="font-semibold text-foreground-strong">
-                  {categoryLabel}
-                </h3>
-              </div>
+            return (
+              <div key={categoryKey}>
+                <p className="mb-4 font-mono text-xs tracking-wide text-accent">
+                  {categoryLabel}/
+                </p>
 
-              <div className="space-y-8">
-                {experience
-                  .filter((item) => item.categoryKey === categoryKey)
-                  .map((item) => (
-                    <div
-                      key={item.company.pt}
-                      className="relative -ml-[42px] flex gap-4"
-                    >
-                      <div className="mt-1.5 h-3 w-3 shrink-0 rounded-full bg-marker" />
-                      <div className="flex-1">
-                        <p className="font-medium">{item.company[language]}</p>
-                        {item.role && (
-                          <p className="text-sm text-foreground-muted">
-                            {item.role[language]}
+                <ol className="relative space-y-8 border-l border-border pl-6">
+                  {rows.map((row) => (
+                    <li key={row.key} className="relative">
+                      <span
+                        className="absolute -left-[31px] top-1 h-3 w-3 rounded-full border border-accent bg-background shadow-glow-soft"
+                        aria-hidden="true"
+                      />
+
+                      {row.kind === "parent" ? (
+                        <>
+                          <p className="font-mono text-xs text-accent">
+                            {formatPeriod(row.item, language)}
                           </p>
-                        )}
-                        <p className="text-xs text-foreground-muted">
-                          {item.startYear}
-                          {item.startMonth ? `/${item.startMonth}` : ""} —{" "}
-                          {item.endYear ? item.endYear : t.experience.current}
-                        </p>
-
-                        {item.skills && (
-                          <div className="mt-2">
-                            <SkillBadges skills={item.skills} />
-                          </div>
-                        )}
-
-                        {item.clients && (
-                          <div className="mt-4 space-y-3 border-l border-border pl-4">
-                            {item.clients.map((client) => (
-                              <div key={client.name.pt}>
-                                <p className="text-sm font-medium text-foreground-strong">
-                                  {client.name[language]}
-                                </p>
-                                <div className="mt-1">
-                                  <SkillBadges skills={client.skills} />
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
+                          <h3 className="mt-1 font-mono text-sm font-semibold text-foreground">
+                            {row.item.role[language]}
+                          </h3>
+                          <p className="font-mono text-xs text-muted-foreground">
+                            @{row.item.company[language]}
+                          </p>
+                          {!row.item.clients && (
+                            <SkillTags skills={row.item.skills ?? []} />
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <p className="font-mono text-sm font-semibold text-foreground">
+                            {row.client.name[language]}
+                          </p>
+                          <SkillTags skills={row.client.skills} />
+                        </>
+                      )}
+                    </li>
                   ))}
+                </ol>
               </div>
-            </div>
-          );
-        })}
-      </div>
-    </section>
+            );
+          })}
+        </div>
+      </Reveal>
+    </Section>
   );
 }
