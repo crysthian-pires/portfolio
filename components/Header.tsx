@@ -1,23 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { BR, US } from "country-flag-icons/react/3x2";
 
 export default function Header() {
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
   const { language, t, toggleLanguage } = useLanguage();
-
-  function toggleTheme() {
-    const next = !isDark;
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-    setIsDark(next);
-  }
 
   function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
     e.preventDefault();
@@ -32,42 +19,72 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 mx-4 mt-4 rounded-full bg-neutral-900 text-white shadow-lg">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <div className="text-lg font-bold">Crysthian Pires</div>
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/85 backdrop-blur-md text-foreground">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-3.5">
+        <a
+          href="#top"
+          onClick={(e) => handleNavClick(e, "top")}
+          className="font-mono text-sm text-foreground-strong hover:text-accent transition-colors"
+        >
+          <span className="text-accent">~/</span>crysthian
+        </a>
 
-        <nav className="hidden gap-8 text-sm md:flex">
+        <nav className="hidden gap-6 font-mono text-xs md:flex">
+          <a
+            href="#about"
+            onClick={(e) => handleNavClick(e, "about")}
+            className="text-foreground-muted hover:text-accent transition-colors"
+          >
+            {t.nav.about}
+          </a>
+          <a
+            href="#stack"
+            onClick={(e) => handleNavClick(e, "stack")}
+            className="text-foreground-muted hover:text-accent transition-colors"
+          >
+            {t.nav.stack}
+          </a>
+          <a
+            href="#projetos"
+            onClick={(e) => handleNavClick(e, "projetos")}
+            className="text-foreground-muted hover:text-accent transition-colors"
+          >
+            {t.nav.projects}
+          </a>
           <a
             href="#experiencia"
             onClick={(e) => handleNavClick(e, "experiencia")}
-            className="hover:text-neutral-300"
+            className="text-foreground-muted hover:text-accent transition-colors"
           >
             {t.nav.experience}
           </a>
           <a
             href="#formacao"
             onClick={(e) => handleNavClick(e, "formacao")}
-            className="hover:text-neutral-300"
+            className="text-foreground-muted hover:text-accent transition-colors"
           >
             {t.nav.education}
           </a>
           <a
             href="#contato"
             onClick={(e) => handleNavClick(e, "contato")}
-            className="hover:text-neutral-300"
+            className="text-foreground-muted hover:text-accent transition-colors"
           >
             {t.nav.contact}
           </a>
         </nav>
 
-        <div className="flex items-center gap-4 text-sm">
-          <button onClick={toggleTheme} className="hover:text-neutral-300">
-            {isDark ? "☀️" : "🌙"}
-          </button>
-          <button onClick={toggleLanguage} className="hover:text-neutral-300">
-            {language.toUpperCase()}
-          </button>
-        </div>
+        <button
+          onClick={toggleLanguage}
+          className="flex items-center gap-2 font-mono text-xs text-foreground-muted hover:text-accent transition-colors"
+        >
+          {language === "pt" ? (
+            <BR title="Português" className="w-6 h-4 rounded-sm" />
+          ) : (
+            <US title="English" className="w-6 h-4 rounded-sm" />
+          )}
+          {language.toUpperCase()}
+        </button>
       </div>
     </header>
   );
