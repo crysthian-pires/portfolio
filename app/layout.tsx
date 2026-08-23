@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import Script from "next/script";
+import { unicaOne, audiowide, meddon } from "@/lib/fonts";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,7 +44,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body
+        className={`min-h-full flex flex-col ${geistSans.variable} ${geistMono.variable} ${unicaOne.variable} ${audiowide.variable} ${meddon.variable} antialiased`}
+      >
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
