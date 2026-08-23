@@ -3,8 +3,7 @@
 import {
   createContext,
   useContext,
-  useState,
-  useEffect,
+  useSyncExternalStore,
   ReactNode,
 } from "react";
 import { Language, translations } from "@/lib/i18n/translations";
@@ -19,20 +18,35 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
   undefined,
 );
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("pt");
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("language-change", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("language-change", callback);
+  };
+}
 
-  useEffect(() => {
-    const saved = localStorage.getItem("language");
-    if (saved === "pt" || saved === "en") {
-      setLanguage(saved);
-    }
-  }, []);
+function getSnapshot(): Language {
+  const saved = localStorage.getItem("language");
+  return saved === "pt" || saved === "en" ? saved : "pt";
+}
+
+function getServerSnapshot(): Language {
+  return "pt";
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const language = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
 
   function toggleLanguage() {
     const next = language === "pt" ? "en" : "pt";
     localStorage.setItem("language", next);
-    setLanguage(next);
+    window.dispatchEvent(new Event("language-change"));
   }
 
   const t = translations[language];

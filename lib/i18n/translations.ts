@@ -3,9 +3,12 @@ type Translations = typeof pt;
 
 const pt = {
   nav: {
-    experience: "Experiência",
-    education: "Formação",
-    contact: "Contato",
+    about: "sobre",
+    stack: "stack",
+    projects: "projetos",
+    experience: "experiência",
+    education: "formação",
+    contact: "contato",
   },
   education: {
     graduated: "Formado",
@@ -26,7 +29,7 @@ const pt = {
     ],
   },
   experience: {
-    title: "Experiência Profissional em Projetos Práticos",
+    title: "Experiência Profissional",
     current: "Atual",
   },
   contact: {
@@ -36,9 +39,12 @@ const pt = {
 
 const en = {
   nav: {
-    experience: "Experience",
-    education: "Education",
-    contact: "Contact",
+    about: "about",
+    stack: "stack",
+    projects: "projects",
+    experience: "experience",
+    education: "education",
+    contact: "contact",
   },
   education: {
     graduated: "Graduated",
@@ -59,7 +65,7 @@ const en = {
     ],
   },
   experience: {
-    title: "Professional Experience in Practical Projects",
+    title: "Professional Experience",
     current: "Present",
   },
   contact: {
